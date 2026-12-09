@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="블로그 초안">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1f2d52">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>블로그 초안 프로그램</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button class="hdr" id="drawerBtn" title="프로젝트 목록">☰</button>
+  <h1>📝 블로그 초안 프로그램</h1>
+  <span class="note" id="hdrNote">이 기기 안에만 저장</span>
+  <span class="badge" id="saveState"></span>
+  <span style="flex:1"></span>
+  <button class="hdr" id="settingsBtn" disabled title="⚙ 설정은 3단계(글쓰기 지침)부터">⚙ 설정</button>
+</header>
+<div class="wrap">
+  <aside>
+    <button class="pick" id="pickBtn">📷 사진 선택하기<small>사진을 고르고 프로젝트 이름을 정합니다</small></button>
+    <h2>프로젝트 <small id="projCount"></small></h2>
+    <div id="projList"></div>
+  </aside>
+  <main>
+    <section class="photos">
+      <div class="bar"><b id="projTitle">프로젝트를 고르세요</b><span class="tag" id="projStat"></span>
+        <span class="muted" id="dragHint">길게 눌러 끌기 · ✕ 빼기 · 두 번 눌러 크게 보기</span><span style="flex:1"></span>
+        <button id="addBtn" hidden>＋ 사진 추가</button></div>
+      <div id="photoGrid" class="grid"></div>
+    </section>
+    <section class="tpl">
+      <div class="bar">
+        <b>템플릿</b>
+        <select id="tplSel" disabled><option>제품설명</option><option>일상</option><option>맛집</option><option>자유양식</option></select>
+        <span class="muted">템플릿을 바꿔도 템플릿마다 입력한 내용은 따로 보관됩니다.</span>
+      </div>
+      <div id="tplBody" class="tplbody"></div>
+    </section>
+    <footer>
+      <button id="revertBtn" hidden title="저장하지 않은 바뀐 내용 버리기">↶ 되돌리기</button>
+      <button id="saveBtn" disabled title="저장">💾 저장</button>
+      <button id="draftBtn" hidden title="저장된 초안 열기">📄 초안 보기</button>
+      <button class="primary" id="writeBtn" disabled title="AI 로 블로그 글 초안 만들기">✍ 글쓰기</button>
+    </footer>
+  </main>
+</div>
+<div id="drawerShade" hidden></div>
+<div id="draftLayer" hidden><iframe id="draftFrame" title="초안"></iframe></div>
+<div id="modal" class="modal" hidden><div class="box" id="modalBox"></div></div>
+<script src="templates.js"></script>
+<script src="store_ipad.js"></script>
+<script src="prompt.js"></script>
+<script src="clip.js"></script>
+<script src="app.js"></script>
+<script src="write.js"></script>
+<script src="settings.js"></script>
+<script>if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+</body>
+</html>

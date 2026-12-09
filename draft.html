@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>초안</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="draft.css">
+</head>
+<body class="dpage">
+<header>
+  <h1>📄 초안 <span id="dTitle"></span></h1>
+  <span class="note" id="dMeta"></span>
+  <span class="badge" id="dState"></span>
+  <span style="flex:1"></span>
+  <button class="hdr" id="dClose" title="초안 닫기(본 화면으로)">✕ 닫기</button>
+</header>
+<div class="dtool">
+  <div class="drow">
+    <button class="primary" id="cpSeq" title="누를 때마다 다음 조각(글 또는 사진 한 장)을 복사 → 네이버 블로그 본문에 붙여넣기">📋 순서대로 복사</button>
+    <button id="seqBack" title="한 조각 뒤로">◀</button>
+    <button id="seqReset" title="처음 조각부터 다시">↺ 처음부터</button>
+    <button id="cpPlain" title="글만 복사(사진은 따로 올림)">📝 글만 복사</button>
+    <label title="글만 복사할 때 사진 자리에 [사진 03] 표시(위아래 한 줄씩 띄움)"><input type="checkbox" id="oMarks" checked> [사진 NN] 표시</label>
+    <label><input type="checkbox" id="oTags" checked> 태그</label>
+    <label title="'사용함' 인 공식 사이트 링크만"><input type="checkbox" id="oLinks" checked> 참고 링크</label>
+    <span style="flex:1"></span>
+    <button id="dAlbum" disabled title="초안 사진 순서대로 프로젝트명_01… 사진을 공유 메뉴로 → 단축어 [블로그 앨범 저장] · 이미지 저장 · 파일에 저장">📸 사진 앨범으로 저장</button>
+    <button id="dSave" disabled>💾 저장</button>
+    <button class="primary" id="dSaveClose" title="초안 저장 후 본 화면으로">💾 저장 후 닫기</button>
+  </div>
+  <div class="dhelp" id="dHelp"><b>📋 순서대로 복사</b>: 누를 때마다 도입 글 → 사진 01 → 그 아래 글 → 사진 02 … 한 조각씩 복사됩니다. 네이버 블로그 앱(<b>PC 모드로 편집</b>) 본문 끝에서 키보드 위 <b>붙여넣기</b> → 이 웹앱으로 돌아와 다시 누르기를 반복하세요(화면 분할로 두 앱을 나란히 두면 편함).<br>다른 방법: <b>📝 글만 복사</b>로 글을 붙이고, <b>📸 사진 앨범으로 저장</b>으로 만든 앨범에서 사진을 <code>[사진 NN]</code> 자리에 순서대로 넣기.</div>
+  <div class="dmsg" id="dMsg"></div>
+</div>
+<main class="dmain" id="dBody"><div class="hint">초안을 불러오는 중…</div></main>
+<script src="store_ipad.js"></script>
+<script src="prompt.js"></script>
+<script src="clip.js"></script>
+<script src="draft.js"></script>
+<script src="draft_test.js"></script>
+</body>
+</html>
