@@ -558,12 +558,13 @@ const Store = (() => {
   }
 
   /* ── 지침: 웹앱에 함께 올린 기본 지침(guide/*.md) + 이 기기에서 고친 것(우선) ── */
-  const GFILE = {fixed: "guide/고정규칙.md", style: "guide/말투분석.md"};
+  const GFILE = {fixed: "guide/fixed.md", style: "guide/style.md"};   // 영어 이름(맥 한글 파일명 문제 방지)
   async function defaults() {
     const out = {};
     for (const [k, f] of Object.entries(GFILE)) {
       const r = await fetch(f, {cache: "no-cache"}).catch(() => null) || await caches.match(f).catch(() => null);
-      if (!r || !r.ok) throw new Error("기본 지침 파일을 읽지 못했습니다(" + f + ") — 인터넷에 연결해 웹앱을 한 번 다시 여세요");
+      if (!r) throw new Error("기본 지침 파일을 읽지 못했습니다(" + f + ") — 인터넷에 연결해 웹앱을 한 번 다시 여세요");
+      if (!r.ok) throw new Error("기본 지침 파일이 웹앱에 없습니다(" + f + ", HTTP " + r.status + ") — GitHub 저장소에 guide 폴더와 fixed.md · style.md 가 올라가 있는지 확인하세요");
       out[k] = await r.text();
     }
     return out;
