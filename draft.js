@@ -1,4 +1,4 @@
-/* 초안 창 — 아이패드 웹앱 판(본 화면 위에 겹쳐 뜸, iframe). PC 판 draft.js 에서 복사 방식 · 사진 앨범으로 저장 · 닫기만 바꿈.
+/* 초안 창 — 아이패드 웹앱 판(본 화면 위에 겹쳐 뜸, iframe). PC 판 draft.js 에서 복사 방식 · 사진 저장 · 닫기만 바꿈.
    draft.html?p=<프로젝트>
    01 도입 → 02 본문(사진 · 설명 · 글) → 마무리 → 태그 → 참고 링크. 그 자리에서 고치기.
    📋 순서대로 복사: 글 → 사진 01 → 글 → 사진 02 … 한 조각씩(네이버는 글 속 사진 데이터를 거부 — 12-09 사용자 시험, clip.js 설명).
@@ -97,7 +97,7 @@ $("#seqReset").onclick = () => { STEP = 0; stepUi(); unmark(); msg("처음부터
 ["oTags", "oLinks"].forEach(id => $("#" + id).addEventListener("change", stepUi));
 $("#cpPlain").onclick = async () => {
   const ok = await copyText(DraftText.plain(D, opts()));
-  msg(ok ? "✔ 글만 복사했습니다. 네이버 블로그 앱 본문에 붙여넣고, 사진은 📸 사진 앨범으로 저장으로 만든 앨범에서 [사진 NN] 자리에 넣으세요." : "복사하지 못했습니다.", ok ? "ok" : "bad");
+  msg(ok ? "✔ 글만 복사했습니다. 네이버 블로그 앱 본문에 붙여넣고, 사진은 📸 사진 저장으로 내 파일(또는 사진첩)에 저장해 둔 것을 [사진 NN] 자리에 넣으세요." : "복사하지 못했습니다.", ok ? "ok" : "bad");
 };
 $("#dBody").addEventListener("click", async e => {
   const b = e.target.closest("button[data-act=cpimg]"); if (!b) return;
@@ -133,24 +133,24 @@ $("#dSaveClose").onclick = async () => {
 function closeMe() { if (window.parent !== window && window.parent.closeDraft) window.parent.closeDraft(); else history.back(); }
 $("#dClose").onclick = () => { if (DIRTY && !confirm("저장하지 않은 초안 수정이 있습니다. 저장하지 않고 닫을까요?")) return; DIRTY = false; closeMe(); };
 
-/* 📸 사진 앨범으로 저장 — 초안 사진 순서대로 프로젝트명_01… 파일을 미리 만들어 두고, 누르면 바로 공유 메뉴(사파리는 누른 순간에 열어야 함)
-   공유 메뉴에서 단축어 [블로그 앨범 저장](앨범 이름 = 첫 파일의 _01 앞) · 'N개의 이미지 저장' · '파일에 저장' 중 고른다 */
+/* 📸 사진 저장 — 초안 사진 순서대로 프로젝트명_01… 파일을 미리 만들어 두고, 누르면 바로 공유 메뉴(사파리는 누른 순간에 열어야 함)
+   공유 메뉴에서 '파일에 저장'(내 파일 폴더, 이름 그대로) · 'N개의 이미지 저장'(사진첩, 찍은 날짜 1초 간격 = 번호 순) 중 고른다. 단축어는 안 씀(실기기 12-09) */
 let ALBUM = null;
 async function prepAlbum() {
   const b = $("#dAlbum"); b.disabled = true; b.textContent = "📸 사진 준비 중…";
   try {
     ALBUM = await Store.exportFiles(PID, D);
-    b.disabled = !ALBUM.files.length; b.textContent = `📸 사진 앨범으로 저장 (${ALBUM.files.length}장)`;
+    b.disabled = !ALBUM.files.length; b.textContent = `📸 사진 저장 (${ALBUM.files.length}장)`;
     if (ALBUM.missing.length) msg(`없는 사진이 있어 빼고 준비했습니다: ${esc(ALBUM.missing.join(", "))}`, "bad");
-    else if (ALBUM.keptOrig && ALBUM.keptOrig.length) msg(`열 수 없는 사진은 원본 그대로 넣었습니다(찍은 날짜를 못 바꿔 앨범 순서가 어긋날 수 있음): ${esc(ALBUM.keptOrig.join(", "))}`, "bad");
-  } catch (e) { b.textContent = "📸 사진 앨범으로 저장"; msg("사진을 준비하지 못했습니다: " + esc(e.message), "bad"); }
+    else if (ALBUM.keptOrig && ALBUM.keptOrig.length) msg(`열 수 없는 사진은 원본 그대로 넣었습니다(찍은 날짜를 못 바꿔 사진첩 순서가 어긋날 수 있음): ${esc(ALBUM.keptOrig.join(", "))}`, "bad");
+  } catch (e) { b.textContent = "📸 사진 저장"; msg("사진을 준비하지 못했습니다: " + esc(e.message), "bad"); }
 }
 $("#dAlbum").onclick = async () => {
   if (!ALBUM || !ALBUM.files.length) return;
-  const r = await shareFiles(ALBUM.files, PID);
+  const r = await shareFiles(ALBUM.files);
   const names = ALBUM.files.map(f => f.name);
   if (r === "shared") {
-    msg(`✔ 공유 메뉴로 보냈습니다: ${esc(names[0])} … ${names.length}장. 단축어 [블로그 앨범 저장]을 골랐다면 사진첩에 <b>${esc(PID)}</b> 앨범이 생겼습니다.`, "ok");
+    msg(`✔ 공유 메뉴로 보냈습니다: ${esc(names[0])} … ${names.length}장. '파일에 저장'을 골랐다면 내 파일의 그 폴더에, '이미지 저장'을 골랐다면 사진첩 맨 끝에 번호 순서대로 있습니다.`, "ok");
     BC && BC.postMessage({pid: PID, exported: {photos: names, text: ""}});
   } else if (r === "canceled") msg("공유를 취소했습니다.");
   else if (r === "unsupported") {                    // 공유 메뉴가 없는 브라우저(PC 시험 등) → 파일로 받기

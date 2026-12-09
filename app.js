@@ -349,7 +349,7 @@ $("#pickBtn").onclick = async () => {
 async function renameProject(id) {
   if (id === CUR && !(await confirmLeave())) return;
   nameBox({title: "프로젝트 이름 수정", value: id, okText: "바꾸기",
-           desc: `<p class="muted">사진 앨범으로 저장할 때 쓰는 이름(이름_01…)도 이 이름으로 바뀝니다. 이미 만든 사진첩 앨범 이름은 그대로입니다.</p>`},
+           desc: `<p class="muted">📸 사진 저장 때 쓰는 이름(이름_01…)도 이 이름으로 바뀝니다. 이미 저장한 사진 이름은 그대로입니다.</p>`},
     async name => {
       if (!name) throw new Error("이름을 입력하세요.");
       const nid = await Store.rename(id, name);

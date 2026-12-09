@@ -177,7 +177,7 @@ async function renderStorage() {
   box.innerHTML = `<div class="aiprov"><h5>저장 공간</h5>
       <div class="row">사용 ${mb(I.usage)}${I.quota ? ` / 쓸 수 있는 공간 약 ${mb(I.quota)}` : ""} · 오래 보관 허락: ${I.persisted == null ? "알 수 없음" : I.persisted ? "✔ 받음" : "아직(홈 화면 아이콘으로 열면 보통 허락됨)"}</div>
       <div class="muted">프로젝트 · 원본 사진 사본 · 초안 · 지침 수정 · 키는 이 아이패드의 웹앱 저장소에만 있습니다. 사파리의 '방문 기록 및 웹사이트 데이터 지우기'를 하면 함께 지워집니다.
-        공간이 부족하면 다 쓴 프로젝트를 목록의 🗑 로 지우세요(사진첩의 원래 사진 · 만든 앨범은 그대로).</div></div>
+        공간이 부족하면 다 쓴 프로젝트를 목록의 🗑 로 지우세요(사진첩의 원래 사진 · 📸 사진 저장으로 저장해 둔 사진은 그대로).</div></div>
     <div class="aiprov"><h5>프로젝트별</h5>${I.projects.length ? I.projects.map(p => `<div class="row" data-p="${esc(p.id)}"><b>${esc(p.id)}</b> 사진 ${p.count}장 <span class="muted psz">…</span></div>`).join("") : `<div class="row muted">프로젝트 없음</div>`}</div>`;
   for (const r of box.querySelectorAll("[data-p]")) { const n = await Store.projectSize(r.dataset.p); const el = r.querySelector(".psz"); if (el) el.textContent = mb(n); }
 }

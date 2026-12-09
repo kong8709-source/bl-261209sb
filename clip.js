@@ -17,10 +17,11 @@ async function copyImage(blobP, name) {
     setTimeout(() => URL.revokeObjectURL(a.href), 5000); return "downloaded";
   }
 }
-/** 공유 메뉴(아이패드: ChatGPT · Gemini · Claude 앱, 사진 저장, 파일에 저장, 단축어) — files 는 미리 만들어 둔 File 목록 */
+/** 공유 메뉴(아이패드: ChatGPT · Gemini · Claude 앱, 사진 저장, 파일에 저장) — files 는 미리 만들어 둔 File 목록.
+   title 은 넘기지 않는다: 넘기면 '파일에 저장' 때 제목 텍스트 파일이 같이 생김(실기기 12-09) */
 async function shareFiles(files, title) {
   if (!navigator.canShare || !navigator.canShare({files})) return "unsupported";
-  try { await navigator.share({files, title}); return "shared"; }
+  try { await navigator.share({files}); return "shared"; }
   catch (e) { return e && e.name === "AbortError" ? "canceled" : "failed:" + (e && e.message); }
 }
 function flash(btn, txt, ms = 1800) { const o = btn.dataset.o || btn.textContent; btn.dataset.o = o; btn.textContent = txt; setTimeout(() => { btn.textContent = o; }, ms); }

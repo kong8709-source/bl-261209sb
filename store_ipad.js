@@ -660,7 +660,7 @@ const Store = (() => {
       await tx("projects", "readwrite", s => { s.put({...r, project: {...r.project, draft: d, updated: now()}, mtime}); });
       return {draft: d, mtime};
     },
-    /** 사진 앨범으로 저장용 — 초안 사진 순서대로 '프로젝트명_01.jpg …'.
+    /** 📸 사진 저장용 — 초안 사진 순서대로 '프로젝트명_01.jpg …'.
         사진첩 · 네이버 앱은 '찍은 날짜' 순으로 보여 주므로(사용자 확인 12-09) 모든 사진을 새 JPG(화질 0.93)로 다시 만들고
         찍은 날짜를 01 = 지금, 02 = 1초 뒤 … 로 새로 적는다 → 날짜순 = 초안 순서. 원래 날짜 · 위치 · 카메라 정보는 사본에서 빠짐(사진첩 원본은 그대로).
         이 기기에서 못 여는 사진만 원본 그대로(날짜를 못 바꿈 → missing 이 아니라 keptOrig 로 알림). */
@@ -727,7 +727,7 @@ const Store = (() => {
     },
     thumbUrl: (id, file) => url(id, file, "thumb"),
     photoUrl: (id, file) => url(id, file, "orig"),
-    deleteNote: "이 아이패드의 웹앱 저장소에서 프로젝트(사진 사본 · 입력 · 초안)를 <b>완전히 지웁니다</b>(되살릴 수 없음). 사진첩의 원래 사진과 '사진 앨범으로 저장'으로 만든 앨범은 그대로 있습니다.",
+    deleteNote: "이 아이패드의 웹앱 저장소에서 프로젝트(사진 사본 · 입력 · 초안)를 <b>완전히 지웁니다</b>(되살릴 수 없음). 사진첩의 원래 사진과 '📸 사진 저장'으로 저장해 둔 사진은 그대로 있습니다.",
     /** 저장 용량 · 오래 보관 요청 */
     async storageInfo() {
       const e = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : {};
